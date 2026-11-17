@@ -1,0 +1,37 @@
+{
+  "name": "secureapp-mobile",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SecureApp Mobile - Tim's Manufacturing Ltd. Access Management & Security System",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:functions": "firebase deploy --only functions",
+    "deploy:vercel": "npx vercel --prod",
+    "cap:init": "npx cap init \"SecureApp Mobile\" com.timmanufacturing.secureapp --web-dir public",
+    "cap:android": "npx cap add android && npx cap open android",
+    "cap:ios": "npx cap add ios && npx cap open ios",
+    "cap:sync": "npx cap sync",
+    "ios:serve": "node start-ios-server.js",
+    "ios:sync": "npx cap sync ios",
+    "ios:package": "python package_ios_standalone.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "dotenv": "^18.0.9",
+    "firebase-admin": "^14.5.0",
+    "nodemailer": "^10.2.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.2",
+    "@capacitor/core": "^6.2.2",
+    "@capacitor/ios": "^6.2.2",
+    "firebase-tools": "^13.31.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
